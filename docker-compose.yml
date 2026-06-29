@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      # Assurez-vous d'avoir configuré l'accès universel (0.0.0.0/0) sur MongoDB Atlas !
+      - MONGODB_URI=mongodb+srv://<votre_username>:<votre_password>@cluster0.xxxxxx.mongodb.net/cyber_veille?retryWrites=true&w=majority
+    restart: always
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:80" # Redirige le port 80 du conteneur vers le port 5173 local
+    depends_on:
+      - backend
+    restart: always
